@@ -1,9 +1,276 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Codeblog design tokens
+   Dark-navy base, warm accent, readable type, consistent shadows.
+   ------------------------------------------------------------------ */
 @theme {
-    --color-blue-dark: #0D1B2A;
-    --color-blue-light: #1B263B;
-    --color-slate-light: #415A77;
-    --color-gray-light: #E0E1DD;
-    --color-gray-dark: #778DA9;
+    /* Brand palette (existing tokens kept, refined + extended) */
+    --color-blue-dark: #0B1524;      /* app background */
+    --color-blue-light: #14233A;     /* raised surfaces */
+    --color-slate-light: #3A567A;    /* borders, hover, muted accents */
+    --color-gray-light: #E8E9E4;     /* primary text */
+    --color-gray-dark: #8FA3BC;      /* secondary text */
+
+    --color-accent: #E0A458;         /* warm amber accent */
+    --color-accent-light: #F0C088;
+    --color-accent-dark: #C98A3F;
+
+    --color-surface: #101C2E;        /* cards */
+    --color-surface-hover: #16253D;
+    --color-hairline: rgba(143, 163, 188, 0.18);
+
+    /* Typography */
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+        "Liberation Mono", monospace;
+
+    /* Radii + shadows */
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --shadow-soft: 0 1px 2px rgba(2, 8, 20, 0.4), 0 8px 24px rgba(2, 8, 20, 0.25);
+    --shadow-lift: 0 2px 4px rgba(2, 8, 20, 0.4), 0 16px 40px rgba(2, 8, 20, 0.35);
+}
+
+/* --------------------------- Base --------------------------- */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-blue-dark);
+        color: var(--color-gray-light);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4 {
+        text-wrap: balance;
+        letter-spacing: -0.015em;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    ::selection {
+        background-color: var(--color-accent);
+        color: var(--color-blue-dark);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    img {
+        max-width: 100%;
+    }
+}
+
+/* ------------------- Prose for rendered posts -------------------
+   Posts are rich HTML rendered into `.browser-css`. Give every
+   element a readable, consistent treatment.                       */
+.browser-css {
+    color: var(--color-gray-light);
+    line-height: 1.75;
+    font-size: 1.0625rem;
+    word-wrap: break-word;
+}
+
+.browser-css > * + * {
+    margin-top: 1.1em;
+}
+
+.browser-css h1,
+.browser-css h2,
+.browser-css h3,
+.browser-css h4,
+.browser-css h5,
+.browser-css h6 {
+    color: #F4F5F2;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 1.8em;
+    margin-bottom: 0.5em;
+    letter-spacing: -0.01em;
+}
+
+.browser-css h1 { font-size: 1.9rem; }
+.browser-css h2 { font-size: 1.55rem; }
+.browser-css h3 { font-size: 1.3rem; }
+.browser-css h4 { font-size: 1.125rem; }
+.browser-css h5 { font-size: 1rem; }
+.browser-css h6 { font-size: 0.9rem; color: var(--color-gray-dark); }
+
+.browser-css p {
+    margin: 0;
+}
+
+.browser-css a {
+    color: var(--color-accent-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(240, 192, 136, 0.45);
+    transition: color 0.15s ease;
+}
+
+.browser-css a:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
+.browser-css strong { color: #F4F5F2; }
+.browser-css em { color: var(--color-gray-light); }
+
+.browser-css ul,
+.browser-css ol {
+    padding-left: 1.5rem;
+    margin: 0;
+}
+
+.browser-css ul { list-style: disc; }
+.browser-css ol { list-style: decimal; }
+
+.browser-css li + li { margin-top: 0.35em; }
+.browser-css li::marker { color: var(--color-accent); }
+.browser-css li p { margin: 0; }
+
+.browser-css blockquote {
+    border-left: 3px solid var(--color-accent);
+    background: rgba(224, 164, 88, 0.06);
+    border-radius: 0 0.5rem 0.5rem 0;
+    padding: 0.75rem 1rem;
+    color: var(--color-gray-light);
+    font-style: italic;
+    margin: 0;
+}
+
+.browser-css blockquote p + p { margin-top: 0.75em; }
+
+.browser-css code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: rgba(143, 163, 188, 0.14);
+    border: 1px solid var(--color-hairline);
+    border-radius: 0.375rem;
+    padding: 0.15em 0.4em;
+    color: var(--color-accent-light);
+}
+
+.browser-css pre {
+    background: var(--color-blue-dark);
+    border: 1px solid var(--color-hairline);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.browser-css pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--color-gray-light);
+    font-size: 0.875rem;
+}
+
+.browser-css img,
+.browser-css video {
+    border-radius: 0.75rem;
+    display: block;
+    margin: 0 auto;
+    height: auto;
+    border: 1px solid var(--color-hairline);
+}
+
+.browser-css figure { margin: 0; }
+
+.browser-css figcaption {
+    text-align: center;
+    color: var(--color-gray-dark);
+    font-size: 0.875rem;
+    margin-top: 0.5em;
+}
+
+.browser-css table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    display: block;
+    overflow-x: auto;
+}
+
+.browser-css th,
+.browser-css td {
+    border: 1px solid var(--color-hairline);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+
+.browser-css th {
+    background: rgba(143, 163, 188, 0.1);
+    color: #F4F5F2;
+    font-weight: 600;
+}
+
+.browser-css hr {
+    border: 0;
+    border-top: 1px solid var(--color-hairline);
+    margin: 2em 0;
+}
+
+/* Small helper used across pages */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Post cards: flatten rich content into a clamped preview */
+.post-card-content * {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    font-style: normal !important;
+    line-height: inherit !important;
+    display: inline;
+    text-decoration: none !important;
+}
+
+.post-card-content img,
+.post-card-content video,
+.post-card-content iframe,
+.post-card-content hr,
+.post-card-content table,
+.post-card-content pre {
+    display: none !important;
+}
+
+.post-card-content li::marker { content: ""; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

@@ -30,7 +30,7 @@ export default function ProfileBtn() {
     const authStatus = useSelector((state) => state.auth.status);
     const navItems = [
         { name: 'Home', slug: "/", active: authStatus },
-        { name: "All Posts", slug: "/all-posts", active: authStatus, },
+        { name: "All posts", slug: "/", active: authStatus, },
     ]
 
     useEffect(() => {
@@ -40,7 +40,7 @@ export default function ProfileBtn() {
             document.body.removeEventListener("click", handleClickOutside);
         }
 
-        service.checkPfp(userData.$id).then(data => { setPfp(true) }).catch(err => { setPfp(false) })
+        service.checkPfp(userData.$id).then(() => { setPfp(true) }).catch(() => { setPfp(false) })
 
         return () => {
             document.body.removeEventListener("click", handleClickOutside);
@@ -50,14 +50,14 @@ export default function ProfileBtn() {
     return (
         <div className="relative">
             <button onClick={() => setShowOption(!showOption)} ref={profileButtonRef}
-                className={`rounded-full border-2 ${showOption ? "border-gray-light" : "border-gray-dark"} p-1 duration-200 cursor-pointer aspect-square w-10 `}>
-                <img src={pfp ? service.getProfilePreview(userData.$id) : dummyUser} className="rounded-full" />
+                className={`rounded-full border-2 ${showOption ? "border-accent" : "border-gray-dark"} p-0.5 duration-200 cursor-pointer aspect-square w-10 overflow-hidden`}>
+                <img src={pfp ? service.getProfilePreview(userData.$id) : dummyUser} alt={userData?.name || "Profile"} className="rounded-full w-full h-full object-cover" />
             </button >
             {showOption &&
-                <ul ref={popoverRef} className="mt-3 bg-blue-dark absolute right-0 text-center p-4 rounded-lg text-nowrap shadow-md shadow-blue-dark ">
+                <ul ref={popoverRef} className="mt-3 bg-surface border border-hairline absolute right-0 text-left p-2 rounded-xl text-nowrap shadow-lift min-w-52">
                     {navItems.map((item) => item.active ? (
                         <li key={item.name} className="flex md:hidden items-center">
-                            <NavLink className={({ isActive }) => `${isActive ? "text-blue-400" : "text-gray-light"} font-semibold inline-block px-4 py-2 duration-200 hover:bg-blue-light rounded-md active:bg-blue-dark w-full`}
+                            <NavLink className={({ isActive }) => `${isActive ? "text-accent bg-blue-light" : "text-gray-light"} font-semibold inline-block px-4 py-2 duration-200 hover:bg-blue-light rounded-md active:bg-blue-dark w-full`}
                                 to={item.slug} >
                                 {item.name}
                             </NavLink>
@@ -66,10 +66,10 @@ export default function ProfileBtn() {
                     <li>
                         <Link to={`/profile`} onClick={() => setShowOption(false)}
                             className="grid hover:bg-blue-light px-4 py-2 rounded-md duration-200 cursor-pointer w-full">
-                            <span className="text-base">{userData?.name}</span><span className="text-gray-dark text-sm">{userData?.email}</span>
+                            <span className="text-base font-semibold text-gray-light">{userData?.name}</span><span className="text-gray-dark text-sm">{userData?.email}</span>
                         </Link>
                     </li>
-                    <li><button onClick={logoutHandler} className="w-full hover:bg-blue-light px-4 py-2 rounded-md duration-200 cursor-pointer">Log Out</button></li>
+                    <li><button onClick={logoutHandler} className="w-full text-left hover:bg-blue-light px-4 py-2 rounded-md duration-200 cursor-pointer text-gray-light">Log Out</button></li>
                 </ul>
             }
         </div>

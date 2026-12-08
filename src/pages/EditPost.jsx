@@ -20,6 +20,16 @@ export default function EditPost() {
         }
     }, [slug, navigate]);
 
-    return post && <div className="py-8"><Container><PostForm post={post} /></Container></div>
+    return post && <div className="py-8 sm:py-12">
+        <Container className="max-w-5xl">
+            <div className="mb-6 px-2">
+                <p className="text-accent text-sm font-semibold tracking-wide uppercase mb-1">Edit post</p>
+                <h1 className="text-2xl sm:text-3xl font-bold">Refine your post</h1>
+                <p className="mt-2 text-sm text-gray-dark">
+                    Update anything — title, content, cover image, or publishing status.
+                </p>
+            </div>
+            <PostForm post={post} />
+        </Container>
+    </div>
 }
-

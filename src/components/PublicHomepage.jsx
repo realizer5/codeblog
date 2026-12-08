@@ -1,57 +1,227 @@
 import { useNavigate } from 'react-router';
-import { Container, Button, HomeCard, Logo } from '.'
-import { FileCode, ImageUp, FilePenLine, BookText, GlobeLock } from 'lucide-react';
+import { Container, Button } from '.'
+import {
+    PenLine, ImageUp, Code, Sparkles, Clock, Share2,
+    Rocket, BookText, FileCode, NotebookPen, Globe, Check,
+    ArrowRight, FileText
+} from 'lucide-react';
+
+const features = [
+    {
+        title: "A writing studio, not a blank box",
+        text: "A clean rich-text editor with headings, lists, links, quotes, images and more. No markdown gymnastics — just start writing.",
+        icon: <PenLine />
+    },
+    {
+        title: "Images, GIFs & media",
+        text: "Attach a cover image in PNG, JPG, JPEG or GIF, and include images, GIFs or embedded media in your post. Covers are served from your own storage.",
+        icon: <ImageUp />
+    },
+    {
+        title: "Made for technical writing",
+        text: "Share code snippets, tutorials, changelogs and documentation alongside prose. Posts render with readable, styled formatting.",
+        icon: <Code />
+    },
+    {
+        title: "Polished posts in minutes",
+        text: "Clean reading layout, responsive design, automatic URL slugs and titles that look good on any screen.",
+        icon: <Sparkles />
+    },
+    {
+        title: "Drafts & publishing",
+        text: "Save work as a draft, publish when it's ready, and edit anything at any time. Flip a post between active and inactive.",
+        icon: <Clock />
+    },
+    {
+        title: "Share what you make",
+        text: "Every post gets its own clean link. Share it anywhere — no audience, algorithm, or noise standing in your way.",
+        icon: <Share2 />
+    },
+];
+
+const steps = [
+    { title: "Create your account", text: "Sign up in seconds with just your name, email and password.", icon: <Rocket /> },
+    { title: "Write & add images", text: "Draft in the rich editor, attach a cover, and insert images or code.", icon: <PenLine /> },
+    { title: "Publish & share", text: "Publish your post and share its link. Come back to edit whenever.", icon: <Share2 /> },
+];
+
+const useCases = [
+    { title: "Developer blogs", icon: <Code /> },
+    { title: "Changelogs & release notes", icon: <FileCode /> },
+    { title: "Tutorials & docs", icon: <BookText /> },
+    { title: "Notes & essays", icon: <NotebookPen /> },
+    { title: "Project write-ups", icon: <FileText /> },
+    { title: "Product updates", icon: <Globe /> },
+];
 
 export default function PublicHomepage() {
-    const items = [
-        { text: "Easy To Use and Navigate Layout", icon: <FileCode /> },
-        { text: "Integrate Images & gifs in your blogs", icon: <ImageUp /> },
-        { text: "Built-in Text Editor to write Beautifull blog", icon: <FilePenLine /> },
-        { text: "Write Documentation of Your Code with Ease", icon: <BookText /> },
-        { text: "Write your Private blogs that only you can Read", icon: <GlobeLock /> }
-    ];
     const navigate = useNavigate();
+
     return (
-        <Container className="w-full py-8 mt-4">
-            <div className="flex lg:flex-row flex-col relative">
-                <div className="sm:p-10 p-4 bg-cover rounded-xl space-y-5 text-gray-light sm:text-black lg:text-gray-light sm:absolute lg:static static">
-                    <h1 className="sm:text-5xl text-3xl font-bold tracking-wide">Start sharing your thoughts in seconds</h1>
-                    <p className="sm:text-lg text-base">fast and easy blogging platform lets you focus on what matters most - <strong className="text-red-100 sm:text-red-900 lg:text-red-100"><i>your words</i></strong></p>
-                    <Button onClick={() => navigate("/signup")}>Sign up</Button>
-                </div>
-                <img src="https://images.pexels.com/photos/414548/pexels-photo-414548.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="blog image"
-                    className="rounded-xl object-cover lg:max-h-100 md:max-h-140 shadow" />
-            </div>
-            <div className="mt-16 p-4 text-gray-light space-y-5" >
-                <div className="text-center">
-                    <h2 className="text-3xl md:text-5xl font-semibold">Codeblog has easy and effective Layout</h2>
-                    <p className="mt-6 md:text-lg ml-2">CodeBlog is your go-to platform for effortlessly creating and managing blogs. Designed with simplicity in mind, our website offers a user-friendly interface that makes blog creation a breeze. Whether you're a seasoned developer or a beginner, CodeBlog provides the tools you need to quickly publish your thoughts, share your code snippets, and connect with a like-minded community. Start your blogging journey today with CodeBlog – where simplicity meets functionality!</p>
-                </div>
-                <div className="rounded-xl flex gap-6 p-4 md:flex-row flex-col">
-                    <div className='grid grid-cols-1 md:grid-cols-2 flex-1 gap-2'>
-                        <HomeCard items={items} />
+        <div className="w-full">
+            {/* ------------------------------ Hero ------------------------------ */}
+            <section className="relative overflow-hidden">
+                <div className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_50%_-10%,rgba(224,164,88,0.12),transparent),radial-gradient(40rem_30rem_at_80%_30%,rgba(65,90,119,0.25),transparent)]" />
+                <Container className="py-14 sm:py-20 lg:py-24">
+                    <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+                        <div className="space-y-6 max-w-xl">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-accent-light">
+                                <Sparkles size={14} /> Simple, beautiful blogging
+                            </span>
+                            <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-[1.08]">
+                                Write better. <span className="text-accent">Share wider.</span>
+                            </h1>
+                            <p className="text-lg text-gray-dark leading-relaxed">
+                                Codeblog is a fast, distraction-free blogging platform. Rich editing,
+                                image uploads, clean publishing — focus on what matters most: <em className="text-gray-light not-italic font-medium">your words</em>.
+                            </p>
+                            <div className="flex flex-wrap items-center gap-3 pt-2">
+                                <Button onClick={() => navigate("/signup")} className="px-5 py-2.5" bgColor="bg-accent" textColor="text-blue-dark" hoverColor="hover:bg-accent-light">
+                                    Start writing <ArrowRight size={18} />
+                                </Button>
+                                <Button onClick={() => navigate("/login")} className="px-5 py-2.5">
+                                    Sign in
+                                </Button>
+                            </div>
+                            <p className="text-sm text-gray-dark">
+                                No noise. No clutter. Just a calm place for your ideas.
+                            </p>
+                        </div>
+                        <div className="relative">
+                            <div className="absolute -inset-4 rounded-3xl bg-accent/10 blur-2xl -z-10" />
+                            <img
+                                src="https://images.pexels.com/photos/414548/pexels-photo-414548.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                                alt="A writer's desk with notebook, pen and laptop"
+                                className="rounded-2xl object-cover w-full shadow-lift border border-hairline aspect-[4/3] lg:aspect-[5/4]"
+                            />
+                        </div>
                     </div>
-                    <div className="flex-1 my-auto">
-                        <img src="https://images.pexels.com/photos/1049764/pexels-photo-1049764.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="cat-laptop"
-                            className="rounded-xl object-cover shadow w-full" loading='lazy' />
+                </Container>
+            </section>
+
+            {/* ----------------------------- Features ----------------------------- */}
+            <section id="features" className="py-14 sm:py-20 border-t border-hairline bg-blue-dark/50">
+                <Container>
+                    <div className="max-w-2xl mb-10">
+                        <p className="text-accent text-sm font-semibold tracking-wide uppercase mb-3">Why Codeblog</p>
+                        <h2 className="text-3xl sm:text-4xl font-bold">Everything you need to write and publish</h2>
+                        <p className="mt-4 text-gray-dark leading-relaxed">
+                            Codeblog keeps the essentials and gets out of your way. No bloated dashboards,
+                            no confusing settings — just a good editor and a clean result.
+                        </p>
                     </div>
-                </div>
-            </div>
-            <div className="mt-16 p-4 bg-blue-dark rounded-md">
-                <div className="flex items-center">
-                    <Logo className="w-8" />
-                    <h2 className="text-lg font-bold ml-2 pl-2 border-l-2 border-slate-light text-gray-light">About</h2>
-                </div>
-                <div className="mt-4 px-1 flex flex-wrap lg:flex-nowrap gap-4 text-gray-light">
-                    <img src="https://images.pexels.com/photos/4240505/pexels-photo-4240505.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="girl with laptop"
-                        className="rounded-xl object-cover lg:max-h-100 md:max-h-100 shadow mx-auto" loading='lazy' />
-                    <div>
-                        <h3 className="text-2xl sm:text-3xl font-semibold mt-2 lg:mt-10">Create, Share, and Inspire – The Easiest Way to Build and Publish Your Blog in Minutes</h3>
-                        <p className="mt-2">Welcome to <strong>Codeblog</strong>, the ultimate platform for creating and sharing your blog in just a few clicks. Whether you're a beginner or an experienced writer, our easy-to-use tools allow you to build a stunning blog in no time. With simple customization options and fast publishing, you can focus on what truly matters—sharing your ideas with the world!</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+                        {features.map((feature) => (
+                            <div key={feature.title}
+                                className="group bg-surface border border-hairline rounded-xl p-6 hover:border-accent/40 hover:bg-surface-hover duration-200">
+                                <div className="inline-flex bg-blue-light border border-hairline rounded-xl p-3 text-accent group-hover:scale-105 duration-200">
+                                    {feature.icon}
+                                </div>
+                                <h3 className="mt-4 text-lg font-bold text-gray-light">{feature.title}</h3>
+                                <p className="mt-2 text-sm text-gray-dark leading-relaxed">{feature.text}</p>
+                            </div>
+                        ))}
                     </div>
-                </div>
-            </div>
-        </Container>
+                </Container>
+            </section>
+
+            {/* ---------------------------- How it works ---------------------------- */}
+            <section id="how-it-works" className="py-14 sm:py-20 border-t border-hairline">
+                <Container>
+                    <div className="max-w-2xl mb-10">
+                        <p className="text-accent text-sm font-semibold tracking-wide uppercase mb-3">How it works</p>
+                        <h2 className="text-3xl sm:text-4xl font-bold">From blank page to published in three steps</h2>
+                    </div>
+                    <ol className="grid md:grid-cols-3 gap-6">
+                        {steps.map((step, index) => (
+                            <li key={step.title} className="relative bg-surface border border-hairline rounded-xl p-6">
+                                <span className="absolute top-4 right-4 text-4xl font-bold text-blue-light select-none">{`0${index + 1}`}</span>
+                                <div className="inline-flex bg-blue-light border border-hairline rounded-xl p-3 text-accent">
+                                    {step.icon}
+                                </div>
+                                <h3 className="mt-4 text-lg font-bold text-gray-light">{step.title}</h3>
+                                <p className="mt-2 text-sm text-gray-dark leading-relaxed">{step.text}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </Container>
+            </section>
+
+            {/* ----------------------------- Use cases ----------------------------- */}
+            <section className="py-14 sm:py-20 border-t border-hairline bg-blue-dark/50">
+                <Container>
+                    <div className="max-w-2xl mb-10">
+                        <p className="text-accent text-sm font-semibold tracking-wide uppercase mb-3">What you can write</p>
+                        <h2 className="text-3xl sm:text-4xl font-bold">One platform, many kinds of posts</h2>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+                        {useCases.map((useCase) => (
+                            <div key={useCase.title}
+                                className="flex items-center gap-3 bg-surface border border-hairline rounded-xl px-4 py-4 hover:border-accent/40 duration-200">
+                                <span className="text-accent shrink-0">{useCase.icon}</span>
+                                <span className="text-sm font-medium text-gray-light leading-snug">{useCase.title}</span>
+                            </div>
+                        ))}
+                    </div>
+                </Container>
+            </section>
+
+            {/* ------------------------------- About ------------------------------- */}
+            <section className="py-14 sm:py-20 border-t border-hairline">
+                <Container>
+                    <div className="bg-surface border border-hairline rounded-2xl p-6 sm:p-10 shadow-soft">
+                        <div className="flex items-center gap-3 mb-8">
+                            <span className="text-accent"><Sparkles /></span>
+                            <h2 className="text-lg font-bold border-l-2 border-accent/50 pl-3 -ml-3 text-gray-light">Built for writers</h2>
+                        </div>
+                        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
+                            <img
+                                src="https://images.pexels.com/photos/4240505/pexels-photo-4240505.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                                alt="Person reading on a laptop"
+                                className="rounded-xl object-cover w-full lg:w-1/2 shadow-soft border border-hairline aspect-[4/3]"
+                                loading='lazy'
+                            />
+                            <div className="flex-1">
+                                <h3 className="text-2xl sm:text-3xl font-bold leading-snug">
+                                    Create, share, and inspire — without the busywork
+                                </h3>
+                                <p className="mt-4 text-gray-dark leading-relaxed">
+                                    Welcome to <strong className="text-gray-light">Codeblog</strong>. Whether you&apos;re
+                                    sharing what you learned this week, documenting a project, or publishing longer
+                                    essays, our easy-to-use tools help you go from idea to published post in minutes.
+                                    Bring your own voice; we&apos;ll handle the polish.
+                                </p>
+                                <ul className="mt-5 space-y-2.5 text-sm text-gray-light">
+                                    {["Write in a clean, familiar editor", "Add images and rich formatting", "Publish, then keep improving"].map((item) => (
+                                        <li key={item} className="flex items-center gap-2.5">
+                                            <Check size={16} className="text-accent shrink-0" /> {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </Container>
+            </section>
+
+            {/* ---------------------------- Final call to action ---------------------------- */}
+            <section className="py-14 sm:py-20 border-t border-hairline bg-blue-dark/50">
+                <Container className="max-w-3xl text-center">
+                    <h2 className="text-3xl sm:text-4xl font-bold">Your first post takes less than a minute.</h2>
+                    <p className="mt-4 text-gray-dark leading-relaxed">
+                        Create your account, write something true, and share it. You can edit, unpublish,
+                        or delete your own posts, anytime.
+                    </p>
+                    <div className="mt-8 flex flex-wrap justify-center gap-3">
+                        <Button onClick={() => navigate("/signup")} className="px-6 py-3" bgColor="bg-accent" textColor="text-blue-dark" hoverColor="hover:bg-accent-light">
+                            Create your account <ArrowRight size={18} />
+                        </Button>
+                        <Button onClick={() => navigate("/login")} className="px-6 py-3">
+                            Sign in
+                        </Button>
+                    </div>
+                </Container>
+            </section>
+        </div>
     )
 }
-

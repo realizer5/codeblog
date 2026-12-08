@@ -20,7 +20,7 @@ function App() {
     }, []);
 
     return !loading ? (
-        <div className="flex flex-wrap flex-col min-h-screen bg-blue-light text-gray-light">
+        <div className="flex flex-wrap flex-col min-h-screen bg-blue-dark text-gray-light">
             <Header />
             <main className="flex-1 grid">
                 <Outlet />
@@ -28,7 +28,7 @@ function App() {
             <Footer/>
         </div>
     ) : (
-        <LoadingDots className="h-screen bg-blue-light" />
+        <LoadingDots className="h-screen bg-blue-dark" />
     );
 }
 

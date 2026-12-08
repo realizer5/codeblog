@@ -7,7 +7,7 @@ import store from "./store/store.js";
 import { createBrowserRouter } from 'react-router';
 import { Protected } from './components';
 import { Home, Login, Signup, EditPost, Post, Profile, AddPost } from "./pages";
-import { RouterProvider } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
 
 const router = createBrowserRouter([
     {
