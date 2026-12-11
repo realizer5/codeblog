@@ -3,7 +3,7 @@ import { Container, Button } from '.'
 import {
     PenLine, ImageUp, Code, Sparkles, Clock, Share2,
     Rocket, BookText, FileCode, NotebookPen, Globe, Check,
-    ArrowRight, FileText
+    ArrowRight, FileText, MessageCircle
 } from 'lucide-react';
 
 const features = [
@@ -37,6 +37,11 @@ const features = [
         text: "Every post gets its own clean link. Share it anywhere — no audience, algorithm, or noise standing in your way.",
         icon: <Share2 />
     },
+    {
+        title: "A place for discussion",
+        text: "Every post includes a comments area. Local comments work out of the box; shared comments across visitors can connect to a comments backend.",
+        icon: <MessageCircle />
+    },
 ];
 
 const steps = [
@@ -52,6 +57,29 @@ const useCases = [
     { title: "Notes & essays", icon: <NotebookPen /> },
     { title: "Project write-ups", icon: <FileText /> },
     { title: "Product updates", icon: <Globe /> },
+];
+
+const faqs = [
+    {
+        question: "Can I save unfinished posts?",
+        answer: "Yes. Keep a post inactive as a draft, then switch it to active when you're ready to publish.",
+    },
+    {
+        question: "What kind of images can I use?",
+        answer: "Cover images can be PNG, JPG, JPEG or GIF. Rich posts can include images, GIFs, embedded media, links, lists, quotes, tables and code.",
+    },
+    {
+        question: "Can I edit or remove a post?",
+        answer: "Yes. Authors can edit their own posts, change publishing status, replace cover images, or delete posts.",
+    },
+    {
+        question: "Are comments shared with other readers?",
+        answer: "The comments interface is built in. Local comments are saved in each reader's browser; shared, persistent comments require a comments collection on the backend.",
+    },
+    {
+        question: "Is there a place to see only my writing?",
+        answer: "Yes. Signed-in writers have a My posts section with published posts, drafts, filters, counts, editing and viewing.",
+    },
 ];
 
 export default function PublicHomepage() {
@@ -204,6 +232,31 @@ export default function PublicHomepage() {
                 </Container>
             </section>
 
+            {/* --------------------------------- FAQ --------------------------------- */}
+            <section id="faq" className="py-14 sm:py-20 border-t border-hairline">
+                <Container className="max-w-4xl">
+                    <div className="max-w-2xl mb-10">
+                        <p className="text-accent text-sm font-semibold tracking-wide uppercase mb-3">Questions</p>
+                        <h2 className="text-3xl sm:text-4xl font-bold">A quick look at what Codeblog can do</h2>
+                        <p className="mt-4 text-gray-dark leading-relaxed">
+                            The essentials are simple. Here are answers to the questions writers usually ask first.
+                        </p>
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-4">
+                        {faqs.map((faq) => (
+                            <details key={faq.question} className="group bg-surface border border-hairline rounded-xl p-5 hover:border-accent/40 duration-200">
+                                <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-gray-light">
+                                    {faq.question}
+                                    <span className="text-accent transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+                                </summary>
+                                <p className="mt-3 text-sm text-gray-dark leading-relaxed">{faq.answer}</p>
+                            </details>
+                        ))}
+                    </div>
+                </Container>
+            </section>
+
+            {/* ---------------------------- Final call to action ---------------------------- */}
             {/* ---------------------------- Final call to action ---------------------------- */}
             <section className="py-14 sm:py-20 border-t border-hairline bg-blue-dark/50">
                 <Container className="max-w-3xl text-center">

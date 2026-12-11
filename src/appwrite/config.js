@@ -1,5 +1,5 @@
 import conf from "../conf/conf";
-import { Client, ID, Databases, Storage, Query } from "appwrite";
+import { Client, ID, Databases, Storage, Query, Permission, Role } from "appwrite";
 
 export class Service {
     client = new Client();
@@ -12,16 +12,28 @@ export class Service {
     }
     async createPost({ title, slug, content, featuredImage, status, userId }) {
         try {
+            const permissions = userId ? [
+                Permission.read(status === "active" ? Role.any() : Role.user(userId)),
+                Permission.update(Role.user(userId)),
+                Permission.delete(Role.user(userId)),
+            ] : undefined;
+
             return await this.databases.createDocument(conf.appwriteDatabaseId, conf.appwriteCollectionId,
-                slug, { title, content, featuredImage, status, userId });
+                slug, { title, content, featuredImage, status, userId }, permissions);
         } catch (error) {
             console.error("appwrite service :: createPost :: error", error);
         }
     }
-    async updatePost(slug, { title, content, featuredImage, status }) {
+    async updatePost(slug, { title, content, featuredImage, status }, userId) {
         try {
+            const permissions = userId ? [
+                Permission.read(status === "active" ? Role.any() : Role.user(userId)),
+                Permission.update(Role.user(userId)),
+                Permission.delete(Role.user(userId)),
+            ] : undefined;
+
             return await this.databases.updateDocument(conf.appwriteDatabaseId, conf.appwriteCollectionId,
-                slug, { title, content, featuredImage, status })
+                slug, { title, content, featuredImage, status }, permissions)
         } catch (error) {
             console.error("appwrite service :: updatePost :: error", error);
         }

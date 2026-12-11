@@ -1,5 +1,5 @@
 import { useState } from "react"
-import authService from "../appwrite/auth"
+import authService, { getAuthErrorMessage } from "../appwrite/auth"
 import { Link, useNavigate } from "react-router";
 import { login } from "../store/authSlice";
 import { Button, Input, Logo } from ".";
@@ -22,7 +22,7 @@ export default function Signup() {
                 navigate("/");
             }
         } catch (error) {
-            setError(error.message);
+            setError(getAuthErrorMessage(error, "Couldn't create your account. Please check your details and try again."));
         }
     };
 
@@ -52,7 +52,7 @@ export default function Signup() {
                             { required: true, })} />
                         <Input label="Email" placeholder="you@example.com" type="email" {...register("email", {
                             required: true, validate: {
-                                matchPatern: (value) => /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
+                                matchPattern: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ||
                                     "Email address must be a valid address",
                             }
                         })} />

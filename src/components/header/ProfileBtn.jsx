@@ -30,7 +30,7 @@ export default function ProfileBtn() {
     const authStatus = useSelector((state) => state.auth.status);
     const navItems = [
         { name: 'Home', slug: "/", active: authStatus },
-        { name: "All posts", slug: "/", active: authStatus, },
+        { name: "My posts", slug: "/my-posts", active: authStatus, },
     ]
 
     useEffect(() => {

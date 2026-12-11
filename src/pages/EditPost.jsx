@@ -21,7 +21,7 @@ export default function EditPost() {
     }, [slug, navigate]);
 
     return post && <div className="py-8 sm:py-12">
-        <Container className="max-w-5xl">
+        <Container className="max-w-6xl">
             <div className="mb-6 px-2">
                 <p className="text-accent text-sm font-semibold tracking-wide uppercase mb-1">Edit post</p>
                 <h1 className="text-2xl sm:text-3xl font-bold">Refine your post</h1>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router";
 import service from "../appwrite/config"
-import { Button, Container, LoadingDots } from "../components"
+import { Button, Container, LoadingDots, PostAuthor, Comments } from "../components"
 import parse from "html-react-parser";
 import { useSelector } from "react-redux";
 import { Pencil, Trash2, ArrowLeft } from "lucide-react";
@@ -45,11 +45,11 @@ export default function Post() {
 
                 <article className="w-full">
                     {/* Featured image */}
-                    <div className="w-full relative border border-hairline rounded-xl p-1.5 bg-surface shadow-soft mb-6">
+                    <div className="w-full relative border border-hairline rounded-xl p-1.5 bg-surface shadow-soft mb-6 overflow-hidden flex items-center justify-center min-h-48 max-h-[32rem] bg-blue-dark/30">
                         <img
                             src={service.getFilePreview(post.featuredImage)}
                             alt={post.title}
-                            className="rounded-lg w-full max-h-[30rem] object-cover object-center"
+                            className="rounded-lg mx-auto w-auto max-w-full h-auto max-h-[32rem] object-contain object-center"
                         />
 
                         {isAuthor && (
@@ -71,9 +71,13 @@ export default function Post() {
                     {/* Title */}
                     <header className="w-full mb-8">
                         <h1 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight">{post.title}</h1>
-                        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-gray-dark">
+                        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-hairline py-4 text-sm text-gray-dark">
+                            <PostAuthor
+                                userId={post.userId}
+                                name={post.authorName || post.author || post.userName || (isAuthor ? userData?.name : null)}
+                            />
                             {post.$createdAt && (
-                                <time dateTime={post.$createdAt}>
+                                <time dateTime={post.$createdAt} className="text-xs sm:text-sm">
                                     {new Date(post.$createdAt).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}
                                 </time>
                             )}
@@ -84,6 +88,8 @@ export default function Post() {
                     <div className="browser-css">
                         {parse(post.content || "")}
                     </div>
+
+                    <Comments key={post.$id} postId={post.$id} currentUser={userData} />
                 </article>
             </Container>
         ) : null;

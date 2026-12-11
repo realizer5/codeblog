@@ -9,6 +9,7 @@ export default function Header() {
     const authStatus = useSelector((state) => state.auth.status);
     const navItems = [
         { name: 'Home', slug: "/", active: authStatus },
+        { name: 'My posts', slug: "/my-posts", active: authStatus },
     ]
 
     return (

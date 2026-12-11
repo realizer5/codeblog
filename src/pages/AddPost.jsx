@@ -3,7 +3,7 @@ import { Container, PostForm } from "../components"
 export default function AddPost() {
     return (
         <div className="py-8 sm:py-12">
-            <Container className="max-w-5xl">
+            <Container className="max-w-6xl">
                 <div className="mb-6 px-2">
                     <p className="text-accent text-sm font-semibold tracking-wide uppercase mb-1">New post</p>
                     <h1 className="text-2xl sm:text-3xl font-bold">Write something worth reading</h1>

@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form"
-import { Button, Container, Input, LoadingDots, } from "../components"
+import { Button, Container, Input, LoadingDots, MfaSetup, } from "../components"
 import service from "../appwrite/config";
 import { useDispatch, useSelector } from "react-redux";
 import { Pencil, X, Check } from "lucide-react";
@@ -142,6 +142,8 @@ const Profile = () => {
                     </Button>
                 </div>
             </form>
+
+            <MfaSetup />
         </Container >
     )
 }
