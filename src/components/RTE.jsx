@@ -5,12 +5,13 @@ import conf from "../conf/conf"
 export default function RTE({ name, control, label, defaultValue = "" }) {
     return (
         <div className="w-full">
-            {label && <label className="inline-block mb-1 pl-1">{label}</label>}
+            {label && <label htmlFor="post-content-editor" className="mb-2 inline-block text-sm font-semibold tracking-wide text-gray-light">{label}</label>}
             <Controller name={name || "content"} control={control} render={({ field: { onChange } }) => (
                 <Editor
                     apiKey={conf.tinymceApi}
                     initialValue={defaultValue}
                     init={{
+                        id: "post-content-editor",
                         initialValue: defaultValue, height: 500, menubar: true,
                         plugins: ["image", "advlist", "autolink", "lists", "link", "image", "charmap",
                             "preview", "anchor", "searchreplace", "visualblocks", "code", "fullscreen",

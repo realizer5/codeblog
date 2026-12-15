@@ -104,7 +104,7 @@ const Profile = () => {
                         )}
                 </div>
                 <div className={`w-fit col-span-2 justify-self-center space-x-4 ${!isDirty && "hidden"}`}>
-                    <Button type="button" bgColor="bg-blue-light" textColor="text-gray-light"
+                    <Button type="button" bgColor="bg-white" textColor="text-blue-dark" className="border-slate-light"
                         onClick={handleReset}>
                         Reset
                     </Button>

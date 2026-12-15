@@ -4,10 +4,9 @@ const Input = ({ label, type = "text", className = "", custom = false, ref, ...p
     const id = useId();
 
     return (
-        <div className={`w-full`}>
-            {label && <label htmlFor={id} className="inline-block text-nowrap mb-1 pl-2 text-gray-light">{label}</label>}
-            <input id={id} type={type} className={custom ? custom : `px-3 py-2 rounded-lg bg-white text-black outline-none focus:bg-gray-50 duration-200 border border-gray-200 w-full
-                ${className}`} ref={ref} {...props} />
+        <div className="w-full">
+            {label && <label htmlFor={id} className="mb-2 block text-sm font-semibold tracking-wide text-gray-light">{label}</label>}
+            <input id={id} type={type} className={custom ? custom : `min-h-12 rounded-xl border border-slate-light bg-[#1b233a] px-4 py-2.5 text-gray-light shadow-inner shadow-black/10 outline-none transition placeholder:text-gray-dark focus:border-coral focus:ring-4 focus:ring-coral/20 w-full ${className}`} ref={ref} {...props} />
         </div>
     )
 }

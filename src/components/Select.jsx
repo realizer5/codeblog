@@ -4,10 +4,10 @@ const Select = ({ options = [], label, className = "", ref, ...props }) => {
     const id = useId();
     return (
         <div className="w-full">
-            {label && <label htmlFor={id} className=""></label>}
-            <select {...props} id={id} ref={ref} className={`px-3 py-2 rounded-lg bg-white text-black outline-none focus:bg-gray-50 duration-200 border border-gray-200 w-full
+            {label && <label htmlFor={id} className="mb-2 block text-sm font-semibold tracking-wide text-gray-light">{label}</label>}
+            <select {...props} id={id} ref={ref} className={`min-h-12 rounded-xl border border-slate-light bg-[#1b233a] px-4 py-2.5 text-gray-light shadow-inner shadow-black/10 outline-none transition focus:border-coral focus:ring-4 focus:ring-coral/20 w-full
                 ${className}`}>
-                {options?.map((option, index) => (
+                {options?.map((option) => (
                     <option value={option} key={option}>{option}</option>
                 ))}
             </select>
